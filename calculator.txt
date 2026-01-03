@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Custom Calculator — Compact</title>
+<style>
+    body{
+        background:#111;
+        font-family:Arial, sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+    }
+
+    .calc{ width:320px; }
+
+    /* Display spacing reduced */
+    .display{
+        background:#000;
+        color:#0ff;
+        min-height:90px;       
+        font-size:28px;        
+        font-weight:900;
+        text-align:right;
+        padding:12px 15px;      
+        border-radius:10px;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(4, 1fr);
+        gap:8px; /* LESS SPACE */
+        margin-top:12px;
+    }
+
+    /* Smaller buttons */
+    button{
+        width:60px;
+        height:60px;
+        border-radius:50%;
+        font-size:22px;
+        font-weight:900;
+        border:none;
+        background:#3a3a3a;
+        color:white;
+        cursor:pointer;
+        transition:.3s;
+    }
+
+    /* Special buttons */
+    .op{
+        background: linear-gradient(90deg, #ff7f50, #ff1493);
+        box-shadow: 0 0 10px #ff2a7f inset;
+    }
+    .ac{
+        background: linear-gradient(90deg, #ff2adf, #8b31ff);
+        box-shadow: 0 0 12px #c130ff inset;
+    }
+    .eq{
+        background:#a29bfe;
+        color:#000;
+    }
+    .sp{ background:#444; }
+
+</style>
+</head>
+<body>
+
+<div class="calc">
+    <div id="display" class="display"></div>
+
+    <div class="grid">
+
+        <button class="sp" onclick="toggleRound()">()</button>
+        <button class="sp" onclick="toggleCurly()">{}</button>
+        <button class="sp" onclick="toggleSquare()">[]</button>
+        <button class="sp" onclick="press('π')">π</button>
+
+        <button class="ac" onclick="clr()">AC</button>
+        <button class="sp" onclick="sqrtPress()">√</button>
+        <button class="sp" onclick="press('%')">%</button>
+        <button class="op" onclick="press('/')">÷</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="op" onclick="press('*')">×</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="op" onclick="press('-')">−</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="op" onclick="press('+')">+</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class="sp" onclick="back()">⌫</button>
+        <button class="eq" onclick="calc()">=</button>
+
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+// Bracket toggles
+let roundOpen = true;
+let curlyOpen = true;
+let squareOpen = true;
+
+function autoScroll(){
+    display.scrollLeft = display.scrollWidth;
+}
+
+function press(x){
+    if(x==="π") x="3.14159265";
+    display.innerText += x;
+    autoScroll();
+}
+
+function sqrtPress(){
+    display.innerText += "√(";
+    roundOpen = false;
+    autoScroll();
+}
+
+function toggleRound(){
+    display.innerText += roundOpen ? "(" : ")";
+    roundOpen = !roundOpen;
+    autoScroll();
+}
+
+function toggleCurly(){
+    display.innerText += curlyOpen ? "{" : "}";
+    curlyOpen = !curlyOpen;
+    autoScroll();
+}
+
+function toggleSquare(){
+    display.innerText += squareOpen ? "[" : "]";
+    squareOpen = !squareOpen;
+    autoScroll();
+}
+
+function clr(){
+    display.innerText="";
+    roundOpen = true;
+    curlyOpen = true;
+    squareOpen = true;
+}
+
+function back(){
+    let txt = display.innerText;
+    let removed = txt.slice(-1);
+    display.innerText = txt.slice(0, -1);
+
+    autoScroll();
+}
+
+function calc(){
+    let exp = display.innerText.replace(/√/g,"Math.sqrt");
+    try{
+        display.innerText = eval(exp);
+    }catch{
+        display.innerText = "Error";
+    }
+    autoScroll();
+}
+</script>
+
+</body>
+</html>
